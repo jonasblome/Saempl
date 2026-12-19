@@ -376,7 +376,7 @@ void SampleLibraryManager::loadSampleLibrary(File const& inLibraryDirectory)
                                .withIconType(MessageBoxIconType::NoIcon)
                                .withTitle("Sample analysis updated!")
                                .withMessage("The sample analysis was updated. Unfortunately this means that all samples in this library  that were last used in an older version have to be reanalysed. But the analysis is now better, so don't be sad!")
-                               .withButton("OK"),
+                               .withButton("OK", 1),
                                nullptr);
         
         libraryHasOldVersion = false;

@@ -35,7 +35,7 @@ SampleFileRenamingPanel::~SampleFileRenamingPanel()
                                .withIconType(MessageBoxIconType::NoIcon)
                                .withTitle("Renaming not successful!")
                                .withMessage("Maybe this file was deleted or is currently in use. Please try again.")
-                               .withButton("OK"),
+                               .withButton("OK", 1),
                                nullptr);
     }
     else
@@ -101,7 +101,7 @@ void SampleFileRenamingPanel::setNewFileName()
                                .withIconType(MessageBoxIconType::NoIcon)
                                .withTitle("Renaming not successful!")
                                .withMessage("You cannot rename a file to an empty file name.")
-                               .withButton("OK"),
+                               .withButton("OK", 1),
                                nullptr);
         return;
     }

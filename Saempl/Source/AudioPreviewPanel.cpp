@@ -55,6 +55,12 @@ void AudioPreviewPanel::paint(Graphics& g)
     previewArea = previewArea.withTrimmedBottom(mAudioPreviewScrollbar->getHeight() + 4 + style->PANEL_MARGIN);
     g.setColour(style->COLOUR_ACCENT_LIGHT);
     
+    
+    if (audioPlayer.isPlaying() || isMouseButtonDown())
+    {
+        mAudioPositionMarker->draw(g, 1.0);
+    }
+    
     if (mAudioPreview->getTotalLength() > 0.0)
     {
         // Draw file name on title bar
@@ -105,7 +111,6 @@ void AudioPreviewPanel::setPanelComponents()
     // Add position marker
     mAudioPositionMarker = std::make_unique<DrawableRectangle>();
     mAudioPositionMarker->setFill(style->COLOUR_ACCENT_MEDIUM);
-    addAndMakeVisible(*mAudioPositionMarker);
     
     resizePanelComponents();
 }
@@ -263,6 +268,7 @@ void AudioPreviewPanel::timerCallback()
     if (canMoveTransport())
     {
         updateCursorPosition();
+        repaint();
     }
     else
     {
@@ -272,7 +278,6 @@ void AudioPreviewPanel::timerCallback()
 
 void AudioPreviewPanel::updateCursorPosition()
 {
-    mAudioPositionMarker->setVisible(audioPlayer.isPlaying() || isMouseButtonDown());
     mAudioPositionMarker->setRectangle(Rectangle<float>(timeToX(audioPlayer.getCurrentPosition())
                                                         - 0.75f,
                                                         style->SAMPLE_PREVIEW_TITLE_HEIGHT,

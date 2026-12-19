@@ -22,7 +22,7 @@
 
 #include "JucePluginDefines.h"
 
-#define JUCE_PROJUCER_VERSION 0x8000c
+#define JUCE_PROJUCER_VERSION 0x90005
 
 //==============================================================================
 #define JUCE_MODULE_AVAILABLE_juce_audio_basics                   1
@@ -100,12 +100,24 @@
  //#define JUCE_USE_FLAC 1
 #endif
 
+#ifndef    JUCE_INCLUDE_FLAC_CODE
+ //#define JUCE_INCLUDE_FLAC_CODE 1
+#endif
+
 #ifndef    JUCE_USE_OGGVORBIS
  //#define JUCE_USE_OGGVORBIS 1
 #endif
 
+#ifndef    JUCE_USE_OPUS
+ //#define JUCE_USE_OPUS 1
+#endif
+
+#ifndef    JUCE_INCLUDE_OPUS_CODE
+ //#define JUCE_INCLUDE_OPUS_CODE 1
+#endif
+
 #ifndef    JUCE_USE_MP3AUDIOFORMAT
- //#define JUCE_USE_MP3AUDIOFORMAT 0
+ //#define JUCE_USE_MP3AUDIOFORMAT 1
 #endif
 
 #ifndef    JUCE_USE_LAME_AUDIO_FORMAT
@@ -277,6 +289,22 @@
  //#define JUCE_DISABLE_COREGRAPHICS_FONT_SMOOTHING 0
 #endif
 
+#ifndef    JUCE_INCLUDE_PNGLIB_CODE
+ //#define JUCE_INCLUDE_PNGLIB_CODE 1
+#endif
+
+#ifndef    JUCE_INCLUDE_JPEGLIB_CODE
+ //#define JUCE_INCLUDE_JPEGLIB_CODE 1
+#endif
+
+#ifndef    JUCE_USE_WEBP
+ //#define JUCE_USE_WEBP 1
+#endif
+
+#ifndef    JUCE_INCLUDE_WEBPLIB_CODE
+ //#define JUCE_INCLUDE_WEBPLIB_CODE 1
+#endif
+
 //==============================================================================
 // juce_gui_basics flags:
 
@@ -304,6 +332,10 @@
  //#define JUCE_USE_XCURSOR 1
 #endif
 
+#ifndef    JUCE_USE_XINPUT
+ //#define JUCE_USE_XINPUT 1
+#endif
+
 #ifndef    JUCE_WIN_PER_MONITOR_DPI_AWARE
  //#define JUCE_WIN_PER_MONITOR_DPI_AWARE 1
 #endif
@@ -326,6 +358,8 @@
 #ifndef    JUCE_ENABLE_LIVE_CONSTANT_EDITOR
  //#define JUCE_ENABLE_LIVE_CONSTANT_EDITOR 0
 #endif
+
+#define JUCE_WEBVIEW_INTEROP_LIBRARY_VERSION "1.0.0"
 
 //==============================================================================
 #ifndef    JUCE_STANDALONE_APPLICATION

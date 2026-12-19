@@ -305,7 +305,7 @@ void BlomeTableViewBase::playSelectedSample()
                                .withIconType(MessageBoxIconType::NoIcon)
                                .withTitle("File not available!")
                                .withMessage("This file has probably been externally deleted and was removed from the list of available samples.")
-                               .withButton("OK"),
+                               .withButton("OK", 1),
                                nullptr);
     }
 }
